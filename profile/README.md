@@ -4,12 +4,34 @@
 
 # Simple Eiffel
 
-**142 Eiffel libraries and applications for modern software development, on Windows, Linux and macOS**
+**143 Eiffel libraries and applications for modern software development, on Windows, Linux and macOS**
 
-[![Libraries](https://img.shields.io/badge/libraries-142-blue)](https://github.com/simple-eiffel)
+[![Libraries](https://img.shields.io/badge/libraries-143-blue)](https://github.com/simple-eiffel)
 ![Windows: tests pass](https://img.shields.io/badge/Windows-tests%20pass-0078D6?logo=windows&logoColor=white) ![Linux: 122 of 127 pass](https://img.shields.io/badge/Linux-122%20of%20127%20pass-FCC624?logo=linux&logoColor=black) ![macOS: 121 of 127 pass](https://img.shields.io/badge/macOS-121%20of%20127%20pass-000000?logo=apple&logoColor=white)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Eiffel](https://img.shields.io/badge/Eiffel-25.02-orange)](https://www.eiffel.org/)
+
+---
+
+## What's New (late November 2026): signal processing, GPU models, safer dependencies
+
+**[simple_dsp](https://github.com/simple-eiffel/simple_dsp)** (new) is signal processing for Eiffel, which no simple_* library had: an FFT of any length, window functions, the short-time Fourier transform, mel and logarithmic filterbanks, and a polyphase resampler with four quality settings. Its front ends match the Python references that audio models are trained on. The Beat This! beat tracker's mel filterbank comes out bit for bit identical to the official file, and the ADTOF drum transcriber's features are within 0.0000006 of its own code. The resampler keeps the signal clean to 143 to 149 decibels. A 4-minute song resamples in a quarter of a second. All 25 tests pass on Windows, Linux and macOS.
+
+**[simple_onnx](https://github.com/simple-eiffel/simple_onnx) 1.3.0** runs models on NVIDIA graphics cards through ONNX Runtime's plug-in providers, using NVIDIA's TensorRT for RTX. On an RTX 5070 Ti, a beat tracker and a drum-stem separator ran about 30 times faster than on the processor, within 0.13 percent of the processor's output. The 1.2.0 release before it moved to ONNX Runtime 1.32.0, and it now reports an older runtime DLL instead of crashing on it.
+
+**[simple_audio](https://github.com/simple-eiffel/simple_audio) 1.2.0** decodes to floating point, tells the end of a file apart from an error, writes floating-point WAV files, and reports how far the device has really played. All 27 tests pass on Windows, Linux and macOS.
+
+Together these are the base for a drum-practice application now under way: slow a song down without changing its pitch, loop a passage, and see the drum part transcribed.
+
+**Security fixes:**
+- simple_smtp 1.2.0 refuses header and SMTP command injection.
+- simple_web 0.6.0 closes static-file path traversal and curl argument injection.
+
+**One version of each DLL across the libraries:** where a library ships a DLL, every library that ships it now ships the same version from the same source. Six applications dropped a stray cairo 1.17.2. The shared builds now carry:
+- FreeType 2.14.3, Expat 2.9.0 and libpng 1.6.59
+- curl 8.23.0 and xz 5.8.3
+- a current TIFF stack: libtiff 4.7.2, zstd 1.6.0, libdeflate 1.26, Lerc 4.3.0 and libjpeg-turbo 3.2.1
+- Graphviz 16.1.2, the WebView2 SDK 1.0.4370.26 and ONNX Runtime 1.32.0
 
 ---
 
@@ -380,6 +402,8 @@ simple_pkg install all     # Install entire ecosystem
 |---------|-------------|-------|
 | [simple_ai_client](https://github.com/simple-eiffel/simple_ai_client) | OpenAI, Anthropic, Google, Ollama | 12 |
 | [simple_speech](https://github.com/simple-eiffel/simple_speech) | Speaker diarization, AI correction | 6 |
+| [simple_onnx](https://github.com/simple-eiffel/simple_onnx) | ONNX Runtime models, on NVIDIA GPUs through TensorRT for RTX | 24 |
+| [simple_dsp](https://github.com/simple-eiffel/simple_dsp) | FFT, STFT, mel and logarithmic filterbanks, resampler | 25 |
 
 ### Device Libraries
 
@@ -387,7 +411,7 @@ simple_pkg install all     # Install entire ecosystem
 |---------|-------------|-------|
 | [simple_ffmpeg](https://github.com/simple-eiffel/simple_ffmpeg) | Video/audio transcoding, metadata | 19 |
 | [simple_usb](https://github.com/simple-eiffel/simple_usb) | USB/HID devices, gamepads | 29 |
-| [simple_audio](https://github.com/simple-eiffel/simple_audio) | Real-time audio I/O (WASAPI) | 17 |
+| [simple_audio](https://github.com/simple-eiffel/simple_audio) | Real-time audio I/O and decoding on Windows, Linux and macOS | 27 |
 | [simple_serial](https://github.com/simple-eiffel/simple_serial) | COM port communication | 6 |
 | [simple_bluetooth](https://github.com/simple-eiffel/simple_bluetooth) | Bluetooth SPP | 11 |
 
@@ -506,4 +530,4 @@ Issues and pull requests welcome. All code follows Design by Contract.
 
 ---
 
-*121 libraries. One ecosystem. Modern Eiffel.*
+*143 libraries. One ecosystem. Modern Eiffel.*
